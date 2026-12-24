@@ -1,26 +1,302 @@
 @import "tailwindcss";
 
+/* light-dark() memilih nilai menurut color-scheme. Tombol tema hanya
+   mengubah color-scheme lewat atribut data-theme di <html>. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light dark;
+  --bg: light-dark(#fcfdfb, #0b1415);
+  --alt: light-dark(#eef6f2, #0f1b1c);
+  --surface: light-dark(#ffffff, #142324);
+  --ink: light-dark(#0c2022, #eaf2ef);
+  --muted: light-dark(#4a5f61, #a5b9b6);
+  --line: light-dark(#d5e3dd, #274041);
+  --accent: light-dark(#08746c, #62d2c3);
+  --accent-strong: light-dark(#05544e, #93e5da);
+  --on-accent: light-dark(#ffffff, #0b1415);
+  --soft: light-dark(#d8efe9, #17393a);
+  --sun: light-dark(#f4a53c, #f6b254);
+  --mark: light-dark(#b2441a, #ffa87a);
+  --deep: light-dark(#0a3d3e, #0f2f30);
+  --deep-line: light-dark(#2b6a69, #2c5b5b);
+  --deep-ink: #f2f9f6;
+  --deep-muted: #bcd6d1;
+  --deep-accent: #f8bd72;
+  --night: #061a1c;
+  --lift: light-dark(
+    0 18px 40px -22px rgb(8 60 58 / 0.38),
+    0 18px 40px -20px rgb(0 0 0 / 0.7)
+  );
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-alt: var(--alt);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-on-accent: var(--on-accent);
+  --color-soft: var(--soft);
+  --color-sun: var(--sun);
+  --color-mark: var(--mark);
+  --color-deep: var(--deep);
+  --color-deep-line: var(--deep-line);
+  --color-deep-ink: var(--deep-ink);
+  --color-deep-muted: var(--deep-muted);
+  --color-deep-accent: var(--deep-accent);
+  --color-night: var(--night);
+  --shadow-lift: var(--lift);
+  --font-sans: var(--font-jakarta);
+  --font-display: var(--font-bricolage);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-padding-top: 6rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+dd {
+  text-wrap: pretty;
+}
+
+.font-display {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.on-deep ::selection {
+  background: var(--deep-accent);
+  color: #0c2022;
+}
+
+.on-deep :focus-visible {
+  outline-color: var(--deep-ink);
+}
+
+/* Ikon tombol tema mengikuti tema yang aktif */
+.theme-sun,
+[data-theme="dark"] .theme-moon {
+  display: none;
+}
+
+[data-theme="dark"] .theme-sun {
+  display: block;
+}
+
+.menu-icon path {
+  transform-origin: center;
+  transition: transform 200ms var(--ease-out);
+}
+
+details[open] .menu-icon path:first-child {
+  transform: translateY(4px) rotate(45deg);
+}
+
+details[open] .menu-icon path:last-child {
+  transform: translateY(-4px) rotate(-45deg);
+}
+
+/* Bidang bertitik, gema dari titik foto validasi */
+.dot-field {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--accent) 34%, transparent) 1.4px,
+    transparent 1.6px
+  );
+  background-size: 20px 20px;
+}
+
+/* Orbit logo. Tiap logo diam di titik --at pada elips, lalu bergeser
+   sepanjang lintasan yang sama bila gerak diizinkan. */
+.orbit-item {
+  position: absolute;
+  offset-path: ellipse(var(--rx) var(--ry) at 50% 50%);
+  offset-distance: var(--at);
+  offset-rotate: 0deg;
+  offset-anchor: 50% 50%;
+}
+
+.orbit {
+  --rx: 43%;
+  --ry: 41%;
+}
+
+.orbit-inner {
+  --rx: 27.5%;
+  --ry: 26%;
+}
+
+@media (width < 48rem) {
+  .orbit {
+    --rx: 42%;
+    --ry: 43%;
+  }
+
+  .orbit-inner {
+    --rx: 26%;
+    --ry: 28.5%;
+  }
+}
+
+.phone-back {
+  transition: transform 500ms var(--ease-out);
+}
+
+/* Gerak hanya menambah: dengan reduced motion semua isi langsung tampil
+   di posisi akhirnya. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .hero-in {
+    animation: rise 700ms var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 80ms);
+  }
+
+  .float {
+    animation: float 6s ease-in-out infinite;
+    animation-delay: var(--d, 0s);
+  }
+
+  .pulse-dot {
+    animation: pulse-dot 4.5s ease-in-out infinite;
+    animation-delay: var(--d);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .orbit-item {
+    animation: orbit var(--time) linear infinite;
+  }
+
+  .role-in {
+    animation: role-in 420ms var(--ease-out) both;
+  }
+
+  [data-sort="wait"] .sort-dot {
+    transform: translate(var(--x), var(--y));
+  }
+
+  [data-sort="run"] .sort-dot {
+    animation: sort 1300ms cubic-bezier(0.65, 0, 0.2, 1) both;
+    animation-delay: var(--d);
+  }
+
+  [data-motion="off"] :is(.float, .pulse-dot, .orbit-item) {
+    animation-play-state: paused;
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: slide-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 16rem;
+    }
+
+    .grow-line {
+      transform-origin: top;
+      animation: grow linear both;
+      animation-timeline: view();
+      animation-range: entry 40% exit 0%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-property: color, background-color, border-color, opacity !important;
+  }
+
+  .motion-control {
+    display: none !important;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(36px);
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-dot {
+  50% {
+    transform: scale(0.72);
+  }
+}
+
+@keyframes orbit {
+  from {
+    offset-distance: var(--at);
+  }
+  to {
+    offset-distance: calc(var(--at) + var(--turn));
+  }
+}
+
+@keyframes role-in {
+  from {
+    opacity: 0;
+    transform: translateY(60%);
+  }
+}
+
+@keyframes sort {
+  from {
+    transform: translate(var(--x), var(--y));
+  }
 }
