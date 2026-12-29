@@ -16,6 +16,7 @@
   --soft: light-dark(#d8efe9, #17393a);
   --sun: light-dark(#f4a53c, #f6b254);
   --mark: light-dark(#b2441a, #ffa87a);
+  --on-sun: #0c2022;
   --deep: light-dark(#0a3d3e, #0f2f30);
   --deep-line: light-dark(#2b6a69, #2c5b5b);
   --deep-ink: #f2f9f6;
@@ -48,6 +49,7 @@
   --color-on-accent: var(--on-accent);
   --color-soft: var(--soft);
   --color-sun: var(--sun);
+  --color-on-sun: var(--on-sun);
   --color-mark: var(--mark);
   --color-deep: var(--deep);
   --color-deep-line: var(--deep-line);
@@ -100,7 +102,7 @@ dd {
 
 .on-deep ::selection {
   background: var(--deep-accent);
-  color: #0c2022;
+  color: var(--on-sun);
 }
 
 .on-deep :focus-visible {
@@ -187,18 +189,6 @@ details[open] .menu-icon path:last-child {
     animation-delay: calc(var(--i, 0) * 80ms);
   }
 
-  .float {
-    animation: float 6s ease-in-out infinite;
-    animation-delay: var(--d, 0s);
-  }
-
-  .pulse-dot {
-    animation: pulse-dot 4.5s ease-in-out infinite;
-    animation-delay: var(--d);
-    transform-box: fill-box;
-    transform-origin: center;
-  }
-
   .orbit-item {
     animation: orbit var(--time) linear infinite;
   }
@@ -216,23 +206,8 @@ details[open] .menu-icon path:last-child {
     animation-delay: var(--d);
   }
 
-  [data-motion="off"] :is(.float, .pulse-dot, .orbit-item) {
+  [data-motion="off"] .orbit-item {
     animation-play-state: paused;
-  }
-
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: slide-up linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 16rem;
-    }
-
-    .grow-line {
-      transform-origin: top;
-      animation: grow linear both;
-      animation-timeline: view();
-      animation-range: entry 40% exit 0%;
-    }
   }
 }
 
@@ -252,30 +227,6 @@ details[open] .menu-icon path:last-child {
   from {
     opacity: 0;
     transform: translateY(20px);
-  }
-}
-
-@keyframes slide-up {
-  from {
-    transform: translateY(36px);
-  }
-}
-
-@keyframes grow {
-  from {
-    transform: scaleY(0);
-  }
-}
-
-@keyframes float {
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-@keyframes pulse-dot {
-  50% {
-    transform: scale(0.72);
   }
 }
 

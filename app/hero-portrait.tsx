@@ -1,7 +1,6 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import Image from "next/image";
-import type { CSSProperties } from "react";
 import { heroBadges, profile } from "./data";
 import { Icon } from "./icons";
 
@@ -56,8 +55,7 @@ export function InitialArt() {
             cx={(x + 0.5) * PITCH}
             cy={(y + 0.5) * PITCH}
             r={on ? 9.4 : Math.max(1.6, Math.round((5.4 - distance * 0.3) * 10) / 10)}
-            className={`pulse-dot ${on ? "fill-sun" : "fill-deep-line"}`}
-            style={{ "--d": `${-distance * 0.32}s` } as CSSProperties}
+            className={on ? "fill-sun" : "fill-deep-line"}
           />
         );
       })}
@@ -102,8 +100,7 @@ export function HeroPortrait() {
         {heroBadges.map((badge, i) => (
           <li
             key={badge.title}
-            className={`float absolute flex items-center gap-3 rounded-2xl border border-line bg-surface py-2.5 pr-4 pl-2.5 shadow-lift ${badgePlace[i]}`}
-            style={{ "--d": `${i * -2}s` } as CSSProperties}
+            className={`absolute flex items-center gap-3 rounded-2xl border border-line bg-surface py-2.5 pr-4 pl-2.5 shadow-lift ${badgePlace[i]}`}
           >
             <span className="grid size-10 place-items-center rounded-xl bg-soft text-accent-strong">
               <Icon name={badge.icon} />

@@ -54,7 +54,7 @@ function Browser({
       <Image
         src={src}
         alt={alt}
-        sizes="(min-width: 1024px) 540px, 90vw"
+        sizes="(min-width: 1024px) 660px, 90vw"
         placeholder="blur"
         className="w-full"
       />
@@ -88,7 +88,7 @@ function Matrix() {
             x="118"
             y={y * 48 + 29}
             textAnchor="end"
-            className="fill-deep-muted text-[13px] font-medium"
+            className="fill-deep-muted text-[15px] font-medium"
           >
             {labels[y]}
           </text>
@@ -112,8 +112,8 @@ function Matrix() {
                 x={157 + x * 58}
                 y={y * 48 + 31}
                 textAnchor="middle"
-                className={`text-[16px] font-bold ${
-                  x === y || value ? "fill-[#0c2022]" : "fill-white/40"
+                className={`text-[18px] font-bold ${
+                  x === y || value ? "fill-on-sun" : "fill-deep-muted"
                 }`}
               >
                 {value}
@@ -122,7 +122,7 @@ function Matrix() {
           ))}
         </g>
       ))}
-      <text x="272" y="263" textAnchor="middle" className="fill-deep-muted text-[12px]">
+      <text x="210" y="263" textAnchor="middle" className="fill-deep-muted text-[15px]">
         Baris: jenis sebenarnya. Kolom: tebakan model.
       </text>
     </svg>

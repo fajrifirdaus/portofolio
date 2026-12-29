@@ -32,7 +32,7 @@ function Ring({ items, inner }: { items: ToolIcon[]; inner?: boolean }) {
 export function Toolkit() {
   return (
     <>
-      <div className="reveal relative mt-10 overflow-hidden rounded-[2rem] border border-line bg-surface shadow-lift">
+      <div className="relative mt-10 overflow-hidden rounded-[2rem] border border-line bg-surface shadow-lift">
         <div
           aria-hidden="true"
           className="absolute inset-0 dot-field [mask-image:radial-gradient(closest-side,transparent_35%,black)]"
@@ -81,7 +81,7 @@ export function Toolkit() {
         {skills.map((skill) => (
           <li
             key={skill.group}
-            className="reveal rounded-3xl border border-line bg-surface p-5"
+            className="rounded-3xl border border-line bg-surface p-5"
           >
             <h3 className="flex items-start justify-between gap-3 font-bold">
               {skill.group}

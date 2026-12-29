@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import { ThemeToggle } from "./controls";
+import { MotionToggle, ThemeToggle } from "./controls";
 import {
   about,
   education,
@@ -120,9 +120,9 @@ function ProjectCard({
   return (
     <li
       id={lead ? item.id : undefined}
-      className={`reveal group flex flex-col overflow-hidden rounded-[1.75rem] border border-line bg-surface transition-[border-color,box-shadow] duration-300 hover:border-accent hover:shadow-lift ${
+      className={`group flex flex-col overflow-hidden rounded-[1.75rem] border border-line bg-surface transition-[border-color,box-shadow] duration-300 hover:border-accent hover:shadow-lift ${
         {
-          lead: "md:col-span-2 lg:col-span-6 lg:grid lg:grid-cols-[1.1fr_1fr]",
+          lead: "md:col-span-2 lg:col-span-6 lg:grid lg:grid-cols-[1.65fr_1fr]",
           wide: "lg:col-span-3",
           small: "lg:col-span-2",
         }[size]
@@ -132,9 +132,9 @@ function ProjectCard({
         <div
           className={`relative overflow-hidden bg-deep ${
             {
-              lead: "aspect-[16/10] lg:aspect-auto lg:min-h-[380px]",
-              wide: "aspect-[16/10] lg:aspect-[16/9]",
-              small: "aspect-[16/10]",
+              lead: "aspect-[16/10] lg:aspect-auto lg:min-h-[500px]",
+              wide: "aspect-[4/3] lg:aspect-[3/2]",
+              small: "aspect-[4/3]",
             }[size]
           }`}
         >
@@ -142,20 +142,18 @@ function ProjectCard({
         </div>
       )}
       <div className={`flex grow flex-col p-5 md:p-6 ${lead ? "lg:p-9" : ""}`}>
-        <p className="flex items-center justify-between gap-4 text-[13px]">
-          <span className="rounded-full bg-soft px-3 py-1 font-bold text-accent-strong">
-            {item.category}
-          </span>
-          <span className="font-medium text-muted tabular-nums">{item.year}</span>
-        </p>
         <h3
-          className={`mt-4 font-display leading-tight ${
+          className={`font-display leading-tight ${
             { lead: "text-[32px] md:text-[40px]", wide: "text-[28px]", small: "text-2xl" }[size]
           }`}
         >
           {item.title}
         </h3>
-        <p className="mt-1 text-[15px] font-semibold text-accent">{item.role}</p>
+        <p className="mt-2 flex flex-wrap gap-x-3 text-[15px] text-muted">
+          <span className="font-semibold text-accent">{item.category}</span>
+          <span className="tabular-nums">{item.year}</span>
+        </p>
+        <p className="mt-1 text-[15px] font-semibold">{item.role}</p>
         <p className="mt-3 text-[15px] leading-relaxed text-muted">
           {item.description}
         </p>
@@ -301,8 +299,9 @@ export default function Home() {
                   </a>
                 )}
               </div>
-              <div className="hero-in mt-8" style={order(4)}>
+              <div className="hero-in mt-8 flex items-center gap-3" style={order(4)}>
                 <Socials />
+                <MotionToggle compact />
               </div>
             </div>
             <div className="hero-in" style={order(2)}>
@@ -313,7 +312,7 @@ export default function Home() {
 
         <Section id="tentang" title="Tentang saya" alt>
           <div className="mt-10 grid gap-6 lg:grid-cols-[1fr_1.35fr]">
-            <div className="on-deep reveal relative isolate flex flex-col justify-between gap-12 overflow-hidden rounded-[2rem] bg-deep p-7 text-deep-ink md:p-9">
+            <div className="on-deep relative isolate flex flex-col justify-between gap-12 overflow-hidden rounded-[2rem] bg-deep p-7 text-deep-ink md:p-9">
               <svg
                 viewBox="0 0 200 200"
                 aria-hidden="true"
@@ -338,30 +337,28 @@ export default function Home() {
               </a>
             </div>
             <div className="flex flex-col gap-6">
-              <p className="reveal text-[17px] leading-relaxed text-muted">
+              <p className="text-[17px] leading-relaxed text-muted">
                 {about[1]}
               </p>
-              <dl className="reveal grid grid-cols-3 gap-3 md:gap-4">
+              <dl className="border-b border-line">
                 {numbers.map((item) => (
                   <div
                     key={item.label}
-                    className="flex flex-col-reverse justify-end rounded-3xl border border-line bg-surface p-4 md:p-5"
+                    className="flex items-baseline justify-between gap-6 border-t border-line py-3"
                   >
-                    <dt className="mt-1.5 text-[13px] leading-snug text-muted md:text-[15px]">
+                    <dt className="text-muted">
                       {item.label}
                     </dt>
-                    <dd className="font-display text-[34px] leading-none text-accent md:text-[52px]">
+                    <dd className="font-display text-[28px] leading-none text-accent tabular-nums">
                       {item.value}
                     </dd>
                   </div>
                 ))}
               </dl>
-              <dl className="reveal grid gap-x-6 gap-y-5 rounded-3xl border border-line bg-surface p-5 sm:grid-cols-2 md:p-6">
+              <dl className="grid gap-x-6 gap-y-5 sm:grid-cols-2">
                 {facts.map((fact) => (
                   <div key={fact.label} className="flex gap-3.5">
-                    <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-soft text-accent-strong">
-                      <Icon name={fact.icon} />
-                    </span>
+                    <Icon name={fact.icon} className="mt-0.5 size-5 text-accent" />
                     <div className="min-w-0">
                       <dt className="text-[13px] text-muted">{fact.label}</dt>
                       <dd className="font-semibold break-words">
@@ -379,21 +376,17 @@ export default function Home() {
               </dl>
             </div>
           </div>
-          <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-14 border-b border-line">
             {focusAreas.map((area) => (
               <li
                 key={area.title}
-                className="reveal flex gap-4 rounded-3xl border border-line bg-surface p-5 sm:block sm:p-6"
+                className="grid gap-x-6 gap-y-1 border-t border-line py-5 lg:grid-cols-[1fr_1.35fr] lg:items-baseline"
               >
-                <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-sun text-[#0c2022]">
-                  <Icon name={area.icon} className="size-6" />
-                </span>
-                <div>
-                  <h3 className="text-lg font-bold sm:mt-5">{area.title}</h3>
-                  <p className="mt-1 text-[15px] leading-relaxed text-muted sm:mt-2">
-                    {area.text}
-                  </p>
-                </div>
+                <h3 className="flex items-center gap-3 font-display text-[22px] leading-tight">
+                  <Icon name={area.icon} className="size-5 text-accent" />
+                  {area.title}
+                </h3>
+                <p className="max-w-[65ch] leading-relaxed text-muted">{area.text}</p>
               </li>
             ))}
           </ul>
@@ -423,18 +416,18 @@ export default function Home() {
             ))}
           </ul>
           <h3 className="mt-14 font-display text-[26px]">Proyek lain</h3>
-          <ul className="mt-5 grid gap-4 sm:grid-cols-2">
+          <ul className="mt-5 grid gap-x-12 border-b border-line sm:grid-cols-2">
             {compact.map((item) => (
               <li
                 key={item.id}
-                className="reveal flex flex-col rounded-3xl border border-line bg-surface p-5"
+                className="flex flex-col border-t border-line py-6"
               >
-                <p className="flex justify-between gap-4 text-[13px]">
-                  <span className="font-bold text-accent">{item.category}</span>
-                  <span className="text-muted tabular-nums">{item.year}</span>
+                <h4 className="text-lg leading-snug font-bold">{item.title}</h4>
+                <p className="mt-1 flex flex-wrap gap-x-3 text-[15px] text-muted">
+                  <span className="font-semibold text-accent">{item.category}</span>
+                  <span className="tabular-nums">{item.year}</span>
                 </p>
-                <h4 className="mt-2 text-lg leading-snug font-bold">{item.title}</h4>
-                <p className="text-[15px] font-medium text-muted">{item.role}</p>
+                <p className="mt-1 text-[15px] font-semibold">{item.role}</p>
                 <p className="mt-2 text-[15px] leading-relaxed text-muted">
                   {item.description}
                 </p>
@@ -460,7 +453,7 @@ export default function Home() {
 
             <article
               id="neurodeck"
-              className="on-deep reveal relative isolate mt-10 grid gap-x-12 gap-y-12 overflow-hidden rounded-[2rem] bg-deep p-6 text-deep-ink md:p-12 lg:grid-cols-[1fr_1.45fr]"
+              className="on-deep relative isolate mt-10 grid gap-x-12 gap-y-12 overflow-hidden rounded-[2rem] bg-deep p-6 text-deep-ink md:p-12 lg:grid-cols-[1fr_1.45fr]"
             >
               <div className="flex flex-col">
                 <h3 className="font-display text-[30px] leading-[1.1] md:text-[40px]">
@@ -493,7 +486,7 @@ export default function Home() {
 
             <article
               id="sampah"
-              className="reveal mt-6 rounded-[2rem] border border-line bg-surface p-6 md:p-12"
+              className="mt-6 rounded-[2rem] border border-line bg-surface p-6 md:p-12"
             >
               <div className="grid items-end gap-x-14 gap-y-6 lg:grid-cols-[1.35fr_1fr]">
                 <h3 className="max-w-[18ch] font-display text-[30px] leading-[1.1] md:text-[40px]">
@@ -536,15 +529,13 @@ export default function Home() {
               <h2 id="pengalaman-judul" className={sectionTitle}>
                 Pengalaman dan pendidikan
               </h2>
-              <ul className="mt-8 space-y-4">
+              <ul className="mt-8 border-b border-line">
                 {education.map((item) => (
                   <li
                     key={item.school}
-                    className="flex gap-4 rounded-3xl border border-line bg-surface p-5"
+                    className="flex gap-3 border-t border-line py-5"
                   >
-                    <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-sun text-[#0c2022]">
-                      <Icon name="school" className="size-6" />
-                    </span>
+                    <Icon name="school" className="mt-0.5 size-5 text-accent" />
                     <div>
                       <h3 className="font-bold">{item.school}</h3>
                       <p className="mt-0.5 text-[15px] text-muted">{item.program}</p>
@@ -559,7 +550,7 @@ export default function Home() {
             <ol className="relative space-y-5 pl-9 md:pl-14">
               <span
                 aria-hidden="true"
-                className="grow-line absolute top-8 bottom-8 left-[9px] w-0.5 rounded bg-accent md:left-[15px]"
+                className="absolute top-8 bottom-8 left-[9px] w-0.5 rounded bg-accent md:left-[15px]"
               />
               {experience.map((item) => (
                 <li
@@ -643,7 +634,7 @@ export default function Home() {
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-5">
             <a
               href={`mailto:${profile.email}`}
-              className="group/btn inline-flex min-h-14 items-center gap-3 rounded-full bg-deep-accent px-6 font-bold text-[#0c2022] transition-colors duration-150 hover:bg-deep-ink sm:px-8 sm:text-lg"
+              className="group/btn inline-flex min-h-14 items-center gap-3 rounded-full bg-deep-accent px-6 font-bold text-on-sun transition-colors duration-150 hover:bg-deep-ink sm:px-8 sm:text-lg"
             >
               {profile.email}
               <Icon name="arrow" className={`size-5 ${nudge}`} />
