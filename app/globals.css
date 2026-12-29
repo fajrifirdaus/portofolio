@@ -83,9 +83,12 @@ dd {
   text-wrap: pretty;
 }
 
-.font-display {
-  font-weight: 700;
-  letter-spacing: -0.025em;
+/* Di layer supaya kelas tracking-* bisa merapatkan judul besar saja. */
+@layer components {
+  .font-display {
+    font-weight: 600;
+    letter-spacing: 0;
+  }
 }
 
 ::selection {
@@ -171,10 +174,6 @@ details[open] .menu-icon path:last-child {
   }
 }
 
-.phone-back {
-  transition: transform 500ms var(--ease-out);
-}
-
 /* Gerak hanya menambah: dengan reduced motion semua isi langsung tampil
    di posisi akhirnya. */
 @media screen and (prefers-reduced-motion: no-preference) {
@@ -185,11 +184,6 @@ details[open] .menu-icon path:last-child {
   .hero-in {
     animation: rise 700ms var(--ease-out) both;
     animation-delay: calc(var(--i, 0) * 80ms);
-  }
-
-  .float {
-    animation: float 6s ease-in-out infinite;
-    animation-delay: var(--d, 0s);
   }
 
   .pulse-dot {
@@ -216,7 +210,7 @@ details[open] .menu-icon path:last-child {
     animation-delay: var(--d);
   }
 
-  [data-motion="off"] :is(.float, .pulse-dot, .orbit-item) {
+  [data-motion="off"] :is(.pulse-dot, .orbit-item) {
     animation-play-state: paused;
   }
 
@@ -264,12 +258,6 @@ details[open] .menu-icon path:last-child {
 @keyframes grow {
   from {
     transform: scaleY(0);
-  }
-}
-
-@keyframes float {
-  50% {
-    transform: translateY(-10px);
   }
 }
 

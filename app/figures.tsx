@@ -10,15 +10,15 @@ const row =
 
 export function ModelScores() {
   return (
-    <figure className="text-[13px] sm:text-sm">
-      <figcaption className="text-base font-bold">
+    <figure className="text-[13px]">
+      <figcaption className="text-base font-semibold">
         Delapan model pada foto yang sama
       </figcaption>
       <ul className="mt-3">
         {scores.map((score, i) => (
           <li
             key={score.name}
-            className={`${row} min-h-8 ${i === 0 ? "font-bold" : "text-muted"}`}
+            className={`${row} min-h-8 ${i === 0 ? "font-semibold" : "text-muted"}`}
           >
             <span>{score.name}</span>
             <span className="relative h-px bg-line" aria-hidden="true">

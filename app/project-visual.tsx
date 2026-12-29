@@ -69,7 +69,7 @@ function Fill({ src, alt }: { src: StaticImageData; alt: string }) {
       alt={alt}
       fill
       sizes="(min-width: 1024px) 560px, 100vw"
-      className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+      className="object-cover"
     />
   );
 }
@@ -137,7 +137,7 @@ export function ProjectVisual({ kind }: { kind: Visual }) {
           <Browser
             src={talentry}
             alt="Halaman depan Talentry dengan judul Jembatan Karir Masa Depan Anda"
-            className="phone-back absolute inset-0 m-auto h-fit w-[84%] group-hover:-translate-y-2 lg:w-[88%]"
+            className="absolute inset-0 m-auto h-fit w-[84%] lg:w-[88%]"
           />
         </div>
       );
@@ -147,17 +147,17 @@ export function ProjectVisual({ kind }: { kind: Visual }) {
           <Phone
             src={generate}
             alt="Layar NeuroDeck untuk membuat kartu dari teks materi"
-            className="phone-back absolute top-[16%] left-[9%] w-[27%] -rotate-8 group-hover:-translate-x-2"
+            className="absolute top-[16%] left-[9%] w-[27%] -rotate-8"
           />
           <Phone
             src={statistik}
             alt="Layar statistik NeuroDeck dengan kurva lupa"
-            className="phone-back absolute top-[16%] right-[9%] w-[27%] rotate-8 group-hover:translate-x-2"
+            className="absolute top-[16%] right-[9%] w-[27%] rotate-8"
           />
           <Phone
             src={belajar}
             alt="Sesi belajar NeuroDeck dengan pilihan Lupa, Sulit, Oke, dan Mudah"
-            className="phone-back absolute top-[7%] left-[35.5%] w-[29%] group-hover:-translate-y-2"
+            className="absolute top-[7%] left-[35.5%] w-[29%]"
           />
         </div>
       );
@@ -173,12 +173,12 @@ export function ProjectVisual({ kind }: { kind: Visual }) {
           <Browser
             src={histori}
             alt="Dasbor titik panas, grafik histori Kalimantan Barat"
-            className="phone-back absolute top-[9%] right-[-12%] w-[72%] rotate-3 group-hover:translate-x-2"
+            className="absolute top-[9%] right-[-12%] w-[72%] rotate-3"
           />
           <Browser
             src={prediksi}
             alt="Dasbor titik panas, prediksi per provinsi"
-            className="phone-back absolute top-[20%] left-[6%] w-[70%] -rotate-2 group-hover:-translate-y-2"
+            className="absolute top-[20%] left-[6%] w-[70%] -rotate-2"
           />
         </div>
       );
@@ -202,17 +202,17 @@ export function ProjectVisual({ kind }: { kind: Visual }) {
           <Phone
             src={lensa}
             alt="Rancangan layar Lensa Kalori dengan bingkai pindai untuk makanan, minuman, dan barcode"
-            className="phone-back absolute top-[18%] left-[6%] w-[27%] group-hover:-translate-y-1"
+            className="absolute top-[18%] left-[6%] w-[27%]"
           />
           <Phone
             src={tantangan}
             alt="Rancangan layar tantangan harian dengan grafik mingguan dan medali"
-            className="phone-back absolute top-[18%] right-[6%] w-[27%] group-hover:-translate-y-1"
+            className="absolute top-[18%] right-[6%] w-[27%]"
           />
           <Phone
             src={beranda}
             alt="Rancangan beranda Calopath dengan target kalori, aktivitas olahraga, dan tantangan harian"
-            className="phone-back absolute top-[8%] left-[36.5%] w-[27%] group-hover:-translate-y-2"
+            className="absolute top-[8%] left-[36.5%] w-[27%]"
           />
         </div>
       );

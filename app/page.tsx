@@ -25,15 +25,15 @@ import { Toolkit } from "./toolkit";
 
 const container = "mx-auto w-full max-w-[1180px] px-5 sm:px-8";
 const button =
-  "group/btn inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full border px-6 font-semibold transition-colors duration-150";
+  "group/btn inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] border px-5 font-semibold transition-colors duration-150";
 const primaryButton = `${button} border-accent bg-accent text-on-accent hover:border-accent-strong hover:bg-accent-strong`;
 const secondaryButton = `${button} border-line bg-surface hover:border-accent hover:text-accent`;
 const nudge =
   "transition-transform duration-200 ease-out group-hover/btn:translate-x-1";
 const sectionTitle =
-  "font-display text-[34px] leading-[1.08] md:text-[52px]";
+  "font-display text-[32px] leading-[1.08] md:text-[48px] md:tracking-[-0.02em]";
 const tag =
-  "rounded-full border border-line px-2.5 py-1 text-[13px] font-medium text-muted";
+  "rounded-md border border-line px-2 py-1 text-[13px] text-muted";
 
 const nav = [
   { label: "Tentang", href: "#tentang" },
@@ -71,7 +71,7 @@ function Section({
             {title}
           </h2>
           {intro && (
-            <p className="max-w-[44ch] leading-relaxed text-muted md:pb-1.5">
+            <p className="max-w-[44ch] leading-relaxed text-muted md:pb-1">
               {intro}
             </p>
           )}
@@ -83,13 +83,13 @@ function Section({
 }
 
 function Socials({ dark }: { dark?: boolean }) {
-  const style = `grid size-12 place-items-center rounded-full border transition-colors duration-150 ${
+  const style = `grid size-11 place-items-center rounded-[10px] transition-colors duration-150 ${
     dark
-      ? "border-white/20 hover:border-deep-accent hover:text-deep-accent"
-      : "border-line bg-surface hover:border-accent hover:text-accent"
+      ? "text-deep-muted hover:bg-white/8 hover:text-deep-ink"
+      : "text-muted hover:bg-soft hover:text-ink"
   }`;
   return (
-    <ul className="flex gap-3">
+    <ul className="flex gap-1">
       <li>
         <a href={profile.github} {...external} aria-label="GitHub" className={style}>
           <ToolLogo name="github" mono />
@@ -120,7 +120,7 @@ function ProjectCard({
   return (
     <li
       id={lead ? item.id : undefined}
-      className={`reveal group flex flex-col overflow-hidden rounded-[1.75rem] border border-line bg-surface transition-[border-color,box-shadow] duration-300 hover:border-accent hover:shadow-lift ${
+      className={`reveal group flex flex-col overflow-hidden rounded-[20px] border border-line bg-surface transition-[border-color] duration-150 hover:border-accent ${
         {
           lead: "md:col-span-2 lg:col-span-6 lg:grid lg:grid-cols-[1.1fr_1fr]",
           wide: "lg:col-span-3",
@@ -143,37 +143,37 @@ function ProjectCard({
       )}
       <div className={`flex grow flex-col p-5 md:p-6 ${lead ? "lg:p-9" : ""}`}>
         <p className="flex items-center justify-between gap-4 text-[13px]">
-          <span className="rounded-full bg-soft px-3 py-1 font-bold text-accent-strong">
+          <span className="font-medium text-muted">
             {item.category}
           </span>
           <span className="font-medium text-muted tabular-nums">{item.year}</span>
         </p>
         <h3
           className={`mt-4 font-display leading-tight ${
-            { lead: "text-[32px] md:text-[40px]", wide: "text-[28px]", small: "text-2xl" }[size]
+            { lead: "text-[32px] md:text-[40px] md:tracking-[-0.02em]", wide: "text-2xl", small: "text-2xl" }[size]
           }`}
         >
           {item.title}
         </h3>
-        <p className="mt-1 text-[15px] font-semibold text-accent">{item.role}</p>
+        <p className="mt-1 text-[15px] font-medium">{item.role}</p>
         <p className="mt-3 text-[15px] leading-relaxed text-muted">
           {item.description}
         </p>
-        <ul className="mt-4 mb-5 flex flex-wrap gap-1.5">
+        <ul className="mt-4 mb-5 flex flex-wrap gap-2">
           {item.tech.map((name) => (
             <li key={name} className={tag}>
               {name}
             </li>
           ))}
         </ul>
-        <ul className="mt-auto flex flex-wrap gap-x-5 border-t border-line pt-3 text-[15px] font-bold">
+        <ul className="mt-auto flex flex-wrap gap-x-5 border-t border-line pt-3 text-[15px] font-semibold">
           {item.links.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
                 {...external}
                 aria-label={`${link.label}: ${item.title}`}
-                className="group/btn inline-flex min-h-11 items-center gap-1.5 text-accent hover:text-accent-strong"
+                className="group/btn inline-flex min-h-11 items-center gap-2 text-accent hover:text-accent-strong"
               >
                 {link.label}
                 <Icon
@@ -187,7 +187,7 @@ function ProjectCard({
             <li>
               <a
                 href={item.demo.href}
-                className="group/btn inline-flex min-h-11 items-center gap-1.5 hover:text-accent"
+                className="group/btn inline-flex min-h-11 items-center gap-2 hover:text-accent"
               >
                 {item.demo.label}
                 <Icon
@@ -230,7 +230,7 @@ export default function Home() {
                 <li key={item.href}>
                   <a
                     href={item.href}
-                    className="inline-flex min-h-11 items-center rounded-full px-4 text-muted transition-colors duration-150 hover:bg-soft hover:text-ink"
+                    className="inline-flex min-h-11 items-center rounded-lg px-4 text-muted transition-colors duration-150 hover:bg-soft hover:text-ink"
                   >
                     {item.label}
                   </a>
@@ -242,7 +242,7 @@ export default function Home() {
               <a
                 href={profile.cv}
                 download
-                className="hidden min-h-11 items-center rounded-full border border-accent px-5 font-semibold text-accent transition-colors duration-150 hover:bg-soft sm:inline-flex"
+                className="hidden min-h-11 items-center rounded-[10px] border border-accent px-5 font-semibold text-accent transition-colors duration-150 hover:bg-soft sm:inline-flex"
               >
                 CV
               </a>
@@ -255,36 +255,32 @@ export default function Home() {
       <main id="isi" tabIndex={-1} className="outline-none">
         <section aria-label="Perkenalan" className="relative isolate overflow-hidden">
           <div
-            aria-hidden="true"
-            className="absolute inset-0 -z-20 bg-[radial-gradient(48rem_36rem_at_88%_10%,var(--soft),transparent_70%),radial-gradient(34rem_26rem_at_2%_100%,color-mix(in_srgb,var(--sun)_16%,transparent),transparent_70%)]"
-          />
-          <div
             className={`${container} grid items-center gap-x-20 gap-y-16 pt-12 pb-20 lg:min-h-[calc(100svh-72px)] lg:grid-cols-[1.12fr_1fr] lg:py-16 lg:max-xl:gap-x-24`}
           >
             <div>
               <h1 className="hero-in font-display" style={order(0)}>
-                <span className="block text-[28px] leading-tight md:text-4xl">
+                <span className="block text-2xl leading-tight md:text-[32px]">
                   Halo, saya
                 </span>{" "}
-                <span className="mt-2 block text-[46px] leading-[0.98] tracking-[-0.04em] text-accent sm:text-[64px] xl:text-[80px]">
+                <span className="mt-2 block text-[40px] leading-none tracking-[-0.03em] text-accent sm:text-[64px] xl:text-[72px]">
                   {profile.firstName}{" "}
                   <span className="whitespace-nowrap">{profile.shortName}</span>
                 </span>
               </h1>
               <p
-                className="hero-in mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-lg font-bold sm:text-2xl"
+                className="hero-in mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-lg font-semibold sm:text-2xl"
                 style={order(1)}
               >
                 seorang <RoleRotator roles={profile.roles} />
               </p>
               <p
-                className="hero-in mt-6 max-w-[46ch] text-[17px] leading-relaxed text-muted"
+                className="hero-in mt-6 max-w-[46ch] text-base leading-relaxed text-muted"
                 style={order(2)}
               >
                 {profile.focus} {profile.status}.
               </p>
               <div
-                className="hero-in mt-8 grid gap-3 sm:flex sm:flex-wrap"
+                className="hero-in mt-8 grid gap-3 sm:flex sm:flex-wrap sm:items-center"
                 style={order(3)}
               >
                 <a href="#proyek" className={primaryButton}>
@@ -300,8 +296,6 @@ export default function Home() {
                     Hubungi saya
                   </a>
                 )}
-              </div>
-              <div className="hero-in mt-8" style={order(4)}>
                 <Socials />
               </div>
             </div>
@@ -313,7 +307,7 @@ export default function Home() {
 
         <Section id="tentang" title="Tentang saya" alt>
           <div className="mt-10 grid gap-6 lg:grid-cols-[1fr_1.35fr]">
-            <div className="on-deep reveal relative isolate flex flex-col justify-between gap-12 overflow-hidden rounded-[2rem] bg-deep p-7 text-deep-ink md:p-9">
+            <div className="on-deep reveal relative isolate flex flex-col justify-between gap-12 overflow-hidden rounded-[20px] bg-deep p-7 text-deep-ink md:p-9">
               <svg
                 viewBox="0 0 200 200"
                 aria-hidden="true"
@@ -326,40 +320,40 @@ export default function Home() {
                 <circle cx="36" cy="37" r="4" className="fill-deep-ink stroke-none" />
                 <circle cx="57" cy="125" r="4" className="fill-deep-accent stroke-none" />
               </svg>
-              <p className="font-display text-[27px] leading-[1.2] md:text-[34px]">
+              <p className="font-display text-2xl leading-[1.2] md:text-[32px]">
                 {about[0]}
               </p>
               <a
                 href="#pengalaman"
-                className="group/btn inline-flex min-h-11 items-center gap-2 self-start font-bold text-deep-accent"
+                className="group/btn inline-flex min-h-11 items-center gap-2 self-start font-semibold text-deep-accent"
               >
                 Lihat pengalaman
                 <Icon name="arrow" className={`size-5 ${nudge}`} />
               </a>
             </div>
             <div className="flex flex-col gap-6">
-              <p className="reveal text-[17px] leading-relaxed text-muted">
+              <p className="reveal text-base leading-relaxed text-muted">
                 {about[1]}
               </p>
               <dl className="reveal grid grid-cols-3 gap-3 md:gap-4">
                 {numbers.map((item) => (
                   <div
                     key={item.label}
-                    className="flex flex-col-reverse justify-end rounded-3xl border border-line bg-surface p-4 md:p-5"
+                    className="flex flex-col-reverse justify-end rounded-2xl border border-line bg-surface p-4 md:p-5"
                   >
-                    <dt className="mt-1.5 text-[13px] leading-snug text-muted md:text-[15px]">
+                    <dt className="mt-2 text-[13px] leading-snug text-muted md:text-[15px]">
                       {item.label}
                     </dt>
-                    <dd className="font-display text-[34px] leading-none text-accent md:text-[52px]">
+                    <dd className="font-display text-[32px] leading-none text-accent tabular-nums md:text-[40px]">
                       {item.value}
                     </dd>
                   </div>
                 ))}
               </dl>
-              <dl className="reveal grid gap-x-6 gap-y-5 rounded-3xl border border-line bg-surface p-5 sm:grid-cols-2 md:p-6">
+              <dl className="reveal grid gap-x-6 gap-y-5 rounded-2xl border border-line bg-surface p-5 sm:grid-cols-2 md:p-6">
                 {facts.map((fact) => (
-                  <div key={fact.label} className="flex gap-3.5">
-                    <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-soft text-accent-strong">
+                  <div key={fact.label} className="flex gap-3">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-soft text-accent-strong">
                       <Icon name={fact.icon} />
                     </span>
                     <div className="min-w-0">
@@ -383,13 +377,13 @@ export default function Home() {
             {focusAreas.map((area) => (
               <li
                 key={area.title}
-                className="reveal flex gap-4 rounded-3xl border border-line bg-surface p-5 sm:block sm:p-6"
+                className="reveal flex gap-4 rounded-2xl border border-line bg-surface p-5 sm:block sm:p-6"
               >
-                <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-sun text-[#0c2022]">
-                  <Icon name={area.icon} className="size-6" />
+                <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-soft text-accent-strong">
+                  <Icon name={area.icon} />
                 </span>
                 <div>
-                  <h3 className="text-lg font-bold sm:mt-5">{area.title}</h3>
+                  <h3 className="text-lg font-semibold sm:mt-5">{area.title}</h3>
                   <p className="mt-1 text-[15px] leading-relaxed text-muted sm:mt-2">
                     {area.text}
                   </p>
@@ -422,24 +416,24 @@ export default function Home() {
               />
             ))}
           </ul>
-          <h3 className="mt-14 font-display text-[26px]">Proyek lain</h3>
+          <h3 className="mt-14 font-display text-2xl">Proyek lain</h3>
           <ul className="mt-5 grid gap-4 sm:grid-cols-2">
             {compact.map((item) => (
               <li
                 key={item.id}
-                className="reveal flex flex-col rounded-3xl border border-line bg-surface p-5"
+                className="reveal flex flex-col rounded-2xl border border-line bg-surface p-5"
               >
                 <p className="flex justify-between gap-4 text-[13px]">
-                  <span className="font-bold text-accent">{item.category}</span>
+                  <span className="font-medium text-muted">{item.category}</span>
                   <span className="text-muted tabular-nums">{item.year}</span>
                 </p>
-                <h4 className="mt-2 text-lg leading-snug font-bold">{item.title}</h4>
+                <h4 className="mt-2 text-lg leading-snug font-semibold">{item.title}</h4>
                 <p className="text-[15px] font-medium text-muted">{item.role}</p>
                 <p className="mt-2 text-[15px] leading-relaxed text-muted">
                   {item.description}
                 </p>
                 {item.tech.length > 0 && (
-                  <ul className="mt-auto flex gap-1.5 pt-3">
+                  <ul className="mt-auto flex gap-2 pt-3">
                     {item.tech.map((name) => (
                       <li key={name} className={tag}>
                         {name}
@@ -460,10 +454,10 @@ export default function Home() {
 
             <article
               id="neurodeck"
-              className="on-deep reveal relative isolate mt-10 grid gap-x-12 gap-y-12 overflow-hidden rounded-[2rem] bg-deep p-6 text-deep-ink md:p-12 lg:grid-cols-[1fr_1.45fr]"
+              className="on-deep reveal relative isolate mt-10 grid gap-x-12 gap-y-12 overflow-hidden rounded-[20px] bg-deep p-6 text-deep-ink md:p-12 lg:grid-cols-[1fr_1.45fr]"
             >
               <div className="flex flex-col">
-                <h3 className="font-display text-[30px] leading-[1.1] md:text-[40px]">
+                <h3 className="font-display text-[32px] leading-[1.1] md:text-[40px] md:tracking-[-0.02em]">
                   {neurodeck.title}
                 </h3>
                 <p className="mt-5 leading-relaxed text-deep-muted">
@@ -473,7 +467,7 @@ export default function Home() {
                   {neurodeck.role}
                 </p>
                 <p className="mt-8 flex items-end gap-4 lg:mt-auto lg:pt-8">
-                  <span className="font-display text-7xl leading-[0.8] text-deep-accent md:text-[88px]">
+                  <span className="font-display text-[64px] leading-[0.8] tracking-[-0.03em] text-deep-accent">
                     {neurodeck.stat.value}
                   </span>
                   <span className="max-w-[12ch] leading-snug text-deep-muted">
@@ -493,14 +487,14 @@ export default function Home() {
 
             <article
               id="sampah"
-              className="reveal mt-6 rounded-[2rem] border border-line bg-surface p-6 md:p-12"
+              className="reveal mt-6 rounded-[20px] border border-line bg-surface p-6 md:p-12"
             >
               <div className="grid items-end gap-x-14 gap-y-6 lg:grid-cols-[1.35fr_1fr]">
-                <h3 className="max-w-[18ch] font-display text-[30px] leading-[1.1] md:text-[40px]">
+                <h3 className="max-w-[18ch] font-display text-[32px] leading-[1.1] md:text-[40px] md:tracking-[-0.02em]">
                   {sampah.title}
                 </h3>
                 <p className="flex items-end gap-4">
-                  <span className="font-display text-[64px] leading-[0.8] text-accent md:text-[80px]">
+                  <span className="font-display text-[64px] leading-[0.8] tracking-[-0.03em] text-accent">
                     {sampah.stat.value}
                   </span>
                   <span className="max-w-[22ch] text-[15px] leading-snug text-muted">
@@ -540,15 +534,15 @@ export default function Home() {
                 {education.map((item) => (
                   <li
                     key={item.school}
-                    className="flex gap-4 rounded-3xl border border-line bg-surface p-5"
+                    className="flex gap-4 rounded-2xl border border-line bg-surface p-5"
                   >
-                    <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-sun text-[#0c2022]">
-                      <Icon name="school" className="size-6" />
+                    <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-soft text-accent-strong">
+                      <Icon name="school" />
                     </span>
                     <div>
-                      <h3 className="font-bold">{item.school}</h3>
-                      <p className="mt-0.5 text-[15px] text-muted">{item.program}</p>
-                      <p className="mt-0.5 text-[15px] text-muted tabular-nums">
+                      <h3 className="font-semibold">{item.school}</h3>
+                      <p className="mt-1 text-[15px] text-muted">{item.program}</p>
+                      <p className="mt-1 text-[15px] text-muted tabular-nums">
                         {item.period}
                       </p>
                     </div>
@@ -561,31 +555,33 @@ export default function Home() {
                 aria-hidden="true"
                 className="grow-line absolute top-8 bottom-8 left-[9px] w-0.5 rounded bg-accent md:left-[15px]"
               />
-              {experience.map((item) => (
+              {experience.map((item, i) => (
                 <li
                   key={`${item.role}-${item.period}`}
-                  className="relative rounded-3xl border border-line bg-surface p-5 md:p-7"
+                  className="relative rounded-2xl border border-line bg-surface p-5 md:p-7"
                 >
                   <span
                     aria-hidden="true"
-                    className="absolute top-7 -left-9 size-5 rounded-full border-[5px] border-accent bg-alt md:top-9 md:-left-[50px] md:size-5"
+                    className={`absolute top-7 -left-9 size-5 rounded-full border-[5px] md:top-9 md:-left-[50px] ${
+                      i === 0 ? "border-sun bg-sun" : "border-accent bg-alt"
+                    }`}
                   />
                   <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2 md:flex-nowrap">
-                    <h3 className="max-w-[22ch] font-display text-[22px] leading-tight md:text-[26px]">
+                    <h3 className="max-w-[22ch] font-display text-2xl leading-tight">
                       {item.role}
                     </h3>
-                    <p className="shrink-0 rounded-full bg-soft px-3 py-1 text-sm font-bold text-accent-strong tabular-nums">
+                    <p className="shrink-0 text-[15px] text-muted tabular-nums md:pt-1">
                       {item.period}
                     </p>
                   </div>
-                  <p className="mt-2 font-semibold text-accent">{item.place}</p>
+                  <p className="mt-2 font-medium">{item.place}</p>
                   {item.detail && (
                     <p className="mt-3 max-w-[60ch] leading-relaxed text-muted">
                       {item.detail}
                     </p>
                   )}
                   {item.tags && (
-                    <ul className="mt-4 flex flex-wrap gap-1.5">
+                    <ul className="mt-4 flex flex-wrap gap-2">
                       {item.tags.map((name) => (
                         <li key={name} className={tag}>
                           {name}
@@ -598,7 +594,7 @@ export default function Home() {
                       href={item.link.href}
                       {...external}
                       aria-label={`${item.link.label}: ${item.link.about}`}
-                      className="group/btn mt-3 inline-flex min-h-11 items-center gap-1.5 text-[15px] font-bold text-accent hover:text-accent-strong"
+                      className="group/btn mt-3 inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold text-accent hover:text-accent-strong"
                     >
                       {item.link.label}
                       <Icon
@@ -626,13 +622,13 @@ export default function Home() {
         <div className={`${container} relative pt-16 pb-10 md:pt-24`}>
           <div
             aria-hidden="true"
-            className="absolute top-20 right-8 hidden aspect-square w-[340px] overflow-hidden rounded-[2.25rem] bg-deep lg:block"
+            className="absolute top-20 right-8 hidden aspect-square w-[340px] overflow-hidden rounded-[20px] bg-deep lg:block"
           >
             <InitialArt />
           </div>
           <h2
             id="kontak-judul"
-            className="max-w-[14ch] font-display text-[40px] leading-[1.05] md:text-[68px]"
+            className="max-w-[14ch] font-display text-[40px] leading-[1.05] tracking-[-0.02em] md:text-[64px]"
           >
             Ada proyek atau posisi yang cocok?
           </h2>
@@ -643,7 +639,7 @@ export default function Home() {
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-5">
             <a
               href={`mailto:${profile.email}`}
-              className="group/btn inline-flex min-h-14 items-center gap-3 rounded-full bg-deep-accent px-6 font-bold text-[#0c2022] transition-colors duration-150 hover:bg-deep-ink sm:px-8 sm:text-lg"
+              className="group/btn inline-flex min-h-12 items-center gap-2 rounded-[10px] bg-deep-accent px-5 font-semibold text-[#0c2022] transition-colors duration-150 hover:bg-deep-ink"
             >
               {profile.email}
               <Icon name="arrow" className={`size-5 ${nudge}`} />

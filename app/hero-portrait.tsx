@@ -82,9 +82,9 @@ export function HeroPortrait() {
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 translate-x-4 translate-y-4 rotate-3 rounded-[2.25rem] bg-sun"
+        className="absolute inset-0 -z-10 translate-x-4 translate-y-4 rotate-3 rounded-[20px] bg-sun"
       />
-      <div className="relative aspect-[4/5] overflow-hidden rounded-[2.25rem] border-[10px] border-surface bg-deep shadow-lift">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-[20px] border-8 border-surface bg-deep shadow-lift">
         {photo ? (
           <Image
             src={`/${photo}`}
@@ -102,15 +102,14 @@ export function HeroPortrait() {
         {heroBadges.map((badge, i) => (
           <li
             key={badge.title}
-            className={`float absolute flex items-center gap-3 rounded-2xl border border-line bg-surface py-2.5 pr-4 pl-2.5 shadow-lift ${badgePlace[i]}`}
-            style={{ "--d": `${i * -2}s` } as CSSProperties}
+            className={`absolute flex items-center gap-3 rounded-2xl border border-line bg-surface py-2 pr-4 pl-2 shadow-lift ${badgePlace[i]}`}
           >
-            <span className="grid size-10 place-items-center rounded-xl bg-soft text-accent-strong">
+            <span className="grid size-10 place-items-center rounded-lg bg-soft text-accent-strong">
               <Icon name={badge.icon} />
             </span>
             <span className="leading-tight">
-              <span className="block text-[15px] font-bold">{badge.title}</span>
-              <span className="mt-0.5 hidden text-xs text-muted sm:block">
+              <span className="block text-[15px] font-semibold">{badge.title}</span>
+              <span className="mt-1 hidden text-[13px] text-muted sm:block">
                 {badge.note}
               </span>
             </span>

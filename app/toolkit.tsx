@@ -32,7 +32,7 @@ function Ring({ items, inner }: { items: ToolIcon[]; inner?: boolean }) {
 export function Toolkit() {
   return (
     <>
-      <div className="reveal relative mt-10 overflow-hidden rounded-[2rem] border border-line bg-surface shadow-lift">
+      <div className="reveal relative mt-10 overflow-hidden rounded-[20px] border border-line bg-surface shadow-lift">
         <div
           aria-hidden="true"
           className="absolute inset-0 dot-field [mask-image:radial-gradient(closest-side,transparent_35%,black)]"
@@ -63,10 +63,10 @@ export function Toolkit() {
             <Ring items={orbit.inner} inner />
           </ul>
           <p className="absolute top-1/2 left-1/2 grid size-28 -translate-1/2 place-content-center rounded-full bg-deep text-center text-deep-ink shadow-lift md:size-44">
-            <span className="font-display text-4xl leading-none text-deep-accent md:text-6xl">
+            <span className="font-display text-[32px] leading-none text-deep-accent md:text-[48px]">
               {orbit.outer.length + orbit.inner.length}
             </span>
-            <span className="mt-1 text-xs md:text-[15px]">alat di orbit</span>
+            <span className="mt-1 text-[13px] md:text-[15px]">alat di orbit</span>
           </p>
         </div>
         <div className="absolute right-4 bottom-4 hidden md:block">
@@ -81,11 +81,11 @@ export function Toolkit() {
         {skills.map((skill) => (
           <li
             key={skill.group}
-            className="reveal rounded-3xl border border-line bg-surface p-5"
+            className="reveal rounded-2xl border border-line bg-surface p-5"
           >
-            <h3 className="flex items-start justify-between gap-3 font-bold">
+            <h3 className="flex items-start justify-between gap-3 font-semibold">
               {skill.group}
-              <span className="grid size-7 shrink-0 place-items-center rounded-full bg-soft text-[13px] text-accent-strong tabular-nums">
+              <span className="shrink-0 text-[13px] leading-6 font-normal text-muted tabular-nums">
                 {skill.items.length}
               </span>
             </h3>
@@ -93,7 +93,7 @@ export function Toolkit() {
               {skill.items.map((item) => (
                 <li
                   key={item.name}
-                  className="inline-flex items-center gap-2 rounded-full border border-line bg-bg px-3 py-1.5 text-sm font-medium"
+                  className="inline-flex items-center gap-2 rounded-md border border-line bg-bg px-2 py-1 text-[13px] font-medium"
                 >
                   {item.icon && (
                     <ToolLogo name={item.icon} mono className="size-3.5 text-accent" />
