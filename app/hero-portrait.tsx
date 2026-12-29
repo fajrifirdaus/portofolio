@@ -35,32 +35,51 @@ const letter = [
 const COLUMNS = 17;
 const ROWS = 21;
 const PITCH = 24;
+const RING = 2;
+
+// Titik yang jaraknya dari pusat berdekatan digambar sebagai satu path. Tiap
+// titik adalah garis sepanjang nol berujung bulat, jadi mengubah tebal garis
+// membesarkan semua titik di tempatnya dengan satu animasi per cincin.
+const rings = (() => {
+  const found = new Map<
+    string,
+    { on: boolean; distance: number; dots: string }
+  >();
+  for (let y = 0; y < ROWS; y++) {
+    for (let x = 0; x < COLUMNS; x++) {
+      const on = letter[y - 5]?.[x - 4] === "1";
+      const distance = Math.round(Math.hypot(x - 8, y - 10) / RING) * RING;
+      const key = `${on}-${distance}`;
+      const ring = found.get(key) ?? { on, distance, dots: "" };
+      ring.dots += `M${(x + 0.5) * PITCH} ${(y + 0.5) * PITCH}h0`;
+      found.set(key, ring);
+    }
+  }
+  return [...found.values()];
+})();
 
 export function InitialArt() {
   return (
     <svg
       viewBox={`0 0 ${COLUMNS * PITCH} ${ROWS * PITCH}`}
       preserveAspectRatio="xMidYMid slice"
-      className="size-full"
+      className="rest-offscreen size-full fill-none"
       role="img"
       aria-label="Ilustrasi huruf F yang tersusun dari titik"
     >
-      {Array.from({ length: COLUMNS * ROWS }, (_, i) => {
-        const x = i % COLUMNS;
-        const y = Math.floor(i / COLUMNS);
-        const on = letter[y - 5]?.[x - 4] === "1";
-        const distance = Math.round(Math.hypot(x - 8, y - 10) * 10) / 10;
-        return (
-          <circle
-            key={i}
-            cx={(x + 0.5) * PITCH}
-            cy={(y + 0.5) * PITCH}
-            r={on ? 9.4 : Math.max(1.6, Math.round((5.4 - distance * 0.3) * 10) / 10)}
-            className={`pulse-dot ${on ? "fill-sun" : "fill-deep-line"}`}
-            style={{ "--d": `${-distance * 0.32}s` } as CSSProperties}
-          />
-        );
-      })}
+      {rings.map(({ on, distance, dots }) => (
+        <path
+          key={`${on}-${distance}`}
+          d={dots}
+          className={`pulse-ring ${on ? "stroke-sun" : "stroke-deep-line"}`}
+          style={
+            {
+              "--size": `${on ? 18.8 : Math.max(3.2, 10.8 - distance * 0.6)}px`,
+              "--d": `${-distance * 0.32}s`,
+            } as CSSProperties
+          }
+        />
+      ))}
     </svg>
   );
 }
@@ -82,9 +101,9 @@ export function HeroPortrait() {
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 translate-x-4 translate-y-4 rotate-3 rounded-[2.25rem] bg-sun"
+        className="absolute inset-0 -z-10 translate-x-4 translate-y-4 rotate-3 rounded-[20px] bg-sun"
       />
-      <div className="relative aspect-[4/5] overflow-hidden rounded-[2.25rem] border-[10px] border-surface bg-deep shadow-lift">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-[20px] border-[10px] border-surface bg-deep shadow-lift">
         {photo ? (
           <Image
             src={`/${photo}`}
@@ -105,12 +124,12 @@ export function HeroPortrait() {
             className={`float absolute flex items-center gap-3 rounded-2xl border border-line bg-surface py-2.5 pr-4 pl-2.5 shadow-lift ${badgePlace[i]}`}
             style={{ "--d": `${i * -2}s` } as CSSProperties}
           >
-            <span className="grid size-10 place-items-center rounded-xl bg-soft text-accent-strong">
+            <span className="grid size-10 place-items-center rounded-lg bg-soft text-accent-strong">
               <Icon name={badge.icon} />
             </span>
             <span className="leading-tight">
               <span className="block text-[15px] font-bold">{badge.title}</span>
-              <span className="mt-0.5 hidden text-xs text-muted sm:block">
+              <span className="mt-0.5 hidden text-[13px] text-muted sm:block">
                 {badge.note}
               </span>
             </span>

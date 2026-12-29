@@ -10,7 +10,7 @@ const row =
 
 export function ModelScores() {
   return (
-    <figure className="text-[13px] sm:text-sm">
+    <figure className="text-[13px]">
       <figcaption className="text-base font-bold">
         Delapan model pada foto yang sama
       </figcaption>

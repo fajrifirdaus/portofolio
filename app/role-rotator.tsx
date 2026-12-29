@@ -19,7 +19,7 @@ export function RoleRotator({ roles }: { roles: string[] }) {
       <span className="sr-only">{roles.join(", ")}</span>
       <span
         aria-hidden="true"
-        className="inline-flex overflow-hidden rounded-xl bg-soft px-3.5 py-1.5 text-accent-strong"
+        className="inline-flex overflow-hidden rounded-lg bg-soft px-3.5 py-1.5 text-accent-strong"
       >
         <span key={index} className="role-in whitespace-nowrap">
           {roles[index]}

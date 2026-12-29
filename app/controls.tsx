@@ -20,7 +20,7 @@ export function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label="Ganti tema terang atau gelap"
-      className="grid size-11 cursor-pointer place-items-center rounded-full border border-line bg-surface transition-colors duration-150 hover:border-accent hover:text-accent"
+      className="grid size-11 cursor-pointer place-items-center rounded-[10px] border border-line bg-surface transition-colors duration-150 hover:border-accent hover:text-accent"
     >
       <Icon name="moon" className="theme-moon size-5" />
       <Icon name="sun" className="theme-sun size-5" />
@@ -39,7 +39,7 @@ export function MotionToggle() {
         document.documentElement.dataset.motion = off ? "on" : "off";
         setOff(!off);
       }}
-      className="motion-control inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-line bg-surface px-4 text-sm font-semibold transition-colors duration-150 hover:border-accent hover:text-accent"
+      className="motion-control inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-[10px] border border-line bg-surface px-4 text-[15px] font-semibold transition-colors duration-150 hover:border-accent hover:text-accent"
     >
       <Icon name={off ? "play" : "pause"} className="size-4" />
       {off ? "Jalankan gerak" : "Jeda gerak"}

@@ -171,6 +171,18 @@ details[open] .menu-icon path:last-child {
   }
 }
 
+/* Titik huruf F: --size adalah garis tengah titik. */
+.pulse-ring {
+  stroke-width: var(--size);
+  stroke-linecap: round;
+}
+
+/* Isi yang terus bergerak tidak digambar, dan animasinya berhenti,
+   selama berada di luar layar. */
+.rest-offscreen {
+  content-visibility: auto;
+}
+
 .phone-back {
   transition: transform 500ms var(--ease-out);
 }
@@ -192,11 +204,9 @@ details[open] .menu-icon path:last-child {
     animation-delay: var(--d, 0s);
   }
 
-  .pulse-dot {
-    animation: pulse-dot 4.5s ease-in-out infinite;
+  .pulse-ring {
+    animation: pulse-ring 4.5s ease-in-out infinite;
     animation-delay: var(--d);
-    transform-box: fill-box;
-    transform-origin: center;
   }
 
   .orbit-item {
@@ -216,7 +226,7 @@ details[open] .menu-icon path:last-child {
     animation-delay: var(--d);
   }
 
-  [data-motion="off"] :is(.float, .pulse-dot, .orbit-item) {
+  [data-motion="off"] :is(.float, .pulse-ring, .orbit-item) {
     animation-play-state: paused;
   }
 
@@ -273,9 +283,9 @@ details[open] .menu-icon path:last-child {
   }
 }
 
-@keyframes pulse-dot {
+@keyframes pulse-ring {
   50% {
-    transform: scale(0.72);
+    stroke-width: calc(var(--size) * 0.72);
   }
 }
 

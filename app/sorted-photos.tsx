@@ -124,7 +124,7 @@ export function SortedPhotos() {
             setRound((r) => r + 1);
             setState("run");
           }}
-          className="motion-control inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-line bg-surface px-4 text-sm font-semibold transition-colors duration-150 hover:border-accent hover:text-accent"
+          className="motion-control inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-[10px] border border-line bg-surface px-4 text-[15px] font-semibold transition-colors duration-150 hover:border-accent hover:text-accent"
         >
           <Icon name="shuffle" className="size-4" />
           Acak, lalu susun lagi

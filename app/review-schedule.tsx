@@ -38,11 +38,11 @@ export function ReviewSchedule() {
         <legend className="text-lg font-bold">
           Pilih penilaian di setiap ulasan
         </legend>
-        <div className="mt-3 grid grid-cols-4 rounded-2xl border border-deep-line p-1">
+        <div className="mt-3 grid grid-cols-4 rounded-xl border border-deep-line p-1">
           {ratings.map((rating) => (
             <label
               key={rating.label}
-              className="flex min-h-11 cursor-pointer items-center justify-center rounded-xl font-semibold text-deep-muted transition-colors duration-150 hover:text-deep-ink has-checked:bg-deep-ink has-checked:text-[#0a3d3e] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-deep-ink"
+              className="flex min-h-11 cursor-pointer items-center justify-center rounded-lg font-semibold text-deep-muted transition-colors duration-150 hover:text-deep-ink has-checked:bg-deep-ink has-checked:text-[#0a3d3e] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-deep-ink"
             >
               <input
                 type="radio"
@@ -63,9 +63,9 @@ export function ReviewSchedule() {
             className="grid grid-cols-[4.5rem_1fr_4rem] items-center gap-3"
           >
             <span className="text-[15px] text-deep-muted">Ulasan {i + 1}</span>
-            <span className="block h-6 rounded-lg bg-white/6" aria-hidden="true">
+            <span className="block h-6 rounded-md bg-white/6" aria-hidden="true">
               <span
-                className="block h-full min-w-1 rounded-lg bg-deep-accent transition-[width] duration-500 ease-out"
+                className="block h-full min-w-1 rounded-md bg-deep-accent transition-[width] duration-500 ease-out"
                 style={{ width: `${(days / longest) * 100}%` }}
               />
             </span>
